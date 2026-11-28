@@ -38,36 +38,36 @@
   <div class="hipa-viewport hima-viewport" id="hipaAppRoot">
     <!-- Top Bar (Shown when user is authenticated) -->
     <header class="hipa-topbar hima-topbar" id="hipaTopBar">
-      <div class="hipa-brand">
+      <div class="hipa-brand" style="gap: 8px; min-width: 0;">
         <div class="hipa-logo-icon"
-          style="background: transparent; overflow: hidden; border: none; width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);">
+          style="background: transparent; overflow: hidden; border: none; width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 0 12px rgba(255, 0, 127, 0.4); flex-shrink: 0;">
           <img src="/images/peelins_logo.jpg" style="width: 100%; height: 100%; object-fit: cover;" />
         </div>
-        <div class="hipa-brand-info">
-          <div style="display: flex; align-items: center; gap: 6px;">
+        <div class="hipa-brand-info" style="min-width: 0;">
+          <div style="display: flex; align-items: center; gap: 4px;">
             <h1
-              style="background: linear-gradient(135deg, #ff007f 0%, #ff2a85 50%, #7928ca 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; letter-spacing: -0.5px;">
+              style="font-size: 1.08rem; background: linear-gradient(135deg, #ff007f 0%, #ff2a85 50%, #7928ca 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; letter-spacing: -0.5px; margin: 0;">
               Peelin's</h1>
-            <span class="badge-18-plus">18+</span>
+            <span class="badge-18-plus" style="font-size: 0.62rem; padding: 1px 5px;">18+</span>
           </div>
-          <p style="color: #6b7280; font-weight: 700;">Meet Live • Feel Real</p>
+          <p style="color: #6b7280; font-weight: 700; font-size: 0.64rem; white-space: nowrap; margin: 0;">Meet Live • Feel Real</p>
         </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;">
         <div id="topBarOnlineStatus"
-          style="display: flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.12); border: 1.5px solid rgba(16, 185, 129, 0.35); border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 800; color: #10b981; cursor: pointer; user-select: none;"
+          style="display: flex; align-items: center; gap: 4px; background: rgba(16, 185, 129, 0.12); border: 1.5px solid rgba(16, 185, 129, 0.35); border-radius: 999px; padding: 3px 8px; font-size: 0.68rem; font-weight: 800; color: #10b981; cursor: pointer; user-select: none;"
           title="Click to toggle Online / Offline">
           <span id="topBarOnlineDot"
-            style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></span>
+            style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></span>
           <span id="topBarOnlineText">Online</span>
         </div>
         <a href="/downloads/peelins.apk" download="peelins.apk" class="cat-pill"
-          style="padding: 5px 12px; font-size: 0.75rem; text-decoration: none; border-color: #ff007f; color: #ff007f; font-weight: 800; background: rgba(255, 0, 127, 0.06);"
+          style="padding: 4px 8px; font-size: 0.68rem; text-decoration: none; border-color: #ff007f; color: #ff007f; font-weight: 800; background: rgba(255, 0, 127, 0.06);"
           title="Download Android APK">
           📲 APK
         </a>
-        <button class="hipa-coin-pill hima-coin-pill" id="btnOpenWalletTop" title="My Coin Balance">
-          <span class="coin-icon-circle">P</span>
+        <button class="hipa-coin-pill hima-coin-pill" id="btnOpenWalletTop" title="My Coin Balance" style="padding: 4px 9px; font-size: 0.78rem;">
+          <span class="coin-icon-circle" style="width: 18px; height: 18px; font-size: 0.68rem;">P</span>
           <span id="userCoinsCount">60</span>
         </button>
       </div>
@@ -138,7 +138,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
-  <script type="module" src="/js/app.js?v=24.0"></script>
+  <script type="module" src="/js/app.js?v=25.0"></script>
 </body>
 
 </html>

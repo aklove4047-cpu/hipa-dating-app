@@ -56,14 +56,14 @@ class HipaApp {
         try {
           firebaseService.syncUserProfile(u);
           firebaseService.updateOnlineStatus(u.id, true);
-        } catch (e) {}
+        } catch (e) { }
       }
     }
   }
 
   applyGlobalSettings(customSettings) {
     const s = customSettings || hipaApi.getSettings();
-    
+
     // 1. Announcement Banner
     const banner = document.getElementById('hipaGlobalAnnouncement');
     const bannerText = document.getElementById('hipaGlobalAnnouncementText');
@@ -146,7 +146,7 @@ class HipaApp {
           }
         }
       };
-    } catch (e) {}
+    } catch (e) { }
   }
 
   showVerificationApprovedCelebration() {
@@ -571,14 +571,14 @@ class HipaApp {
 
         <div class="avatar-grid-8" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(75px, 1fr)); gap: 12px; margin-bottom: 20px;">
           ${avatarCatalog.map((av) => {
-            const avUrl = typeof av === 'string' ? av : av.url;
-            return `
+      const avUrl = typeof av === 'string' ? av : av.url;
+      return `
             <div class="avatar-card-tile ${this.selectedAvatar === avUrl ? 'selected' : ''}" data-avatar="${avUrl}" style="padding: 6px; border-radius: 20px; background: rgba(255,255,255,0.06); border: 2.5px solid ${this.selectedAvatar === avUrl ? 'var(--primary-pink)' : 'rgba(255,255,255,0.12)'}; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: all 0.2s ease; box-shadow: ${this.selectedAvatar === avUrl ? '0 0 20px rgba(255,0,127,0.5)' : 'none'};">
               <img src="${avUrl}" alt="Avatar" style="width: 100%; aspect-ratio: 1/1; border-radius: 16px; object-fit: cover; display: block;" />
               ${this.selectedAvatar === avUrl ? '<div class="avatar-check-badge" style="position: absolute; top: -5px; right: -5px; width: 22px; height: 22px; border-radius: 50%; background: #ff007f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; border: 2px solid #0c0814; box-shadow: 0 0 10px rgba(255,0,127,0.7);">✓</div>' : ''}
             </div>
             `;
-          }).join('')}
+    }).join('')}
         </div>
 
         <!-- Female Verification Notice -->
@@ -921,7 +921,7 @@ class HipaApp {
     }
 
     // Selfie photo handler
-    let selfieUrl = this.selectedAvatar || "/images/avatar_female_riya.jpg";
+    let selfieUrl = "/images/avatar_female_ashley.jpg";
     const selfieInput = root.querySelector('#inputSelfieFileStep5');
     const selfieImg = root.querySelector('#selfieImg');
     const selfieIcon = root.querySelector('#selfieIcon');
@@ -1053,7 +1053,7 @@ class HipaApp {
     this.loadAndSubscribeRealUsers();
     try {
       callManager.initIncomingCallListener();
-    } catch (e) {}
+    } catch (e) { }
   }
 
   async loadAndSubscribeRealUsers() {
@@ -1088,7 +1088,7 @@ class HipaApp {
             if (root) this.renderHomeTab(root);
           }
         }
-      } catch (e) {}
+      } catch (e) { }
     };
 
     await fetchAndRender();
@@ -1111,7 +1111,7 @@ class HipaApp {
             online: u.isOnline !== false,
             videoOnline: u.isOnline !== false,
             voiceRate: u.voiceRate || 10,
-            videoRate: u.videoRate || 20,
+            videoRate: u.videoRate || 60,
             rating: 4.9,
             callsCount: u.callsCount || 1,
             isRealUser: true,
@@ -1133,7 +1133,7 @@ class HipaApp {
           }
         });
       }
-    } catch (e) {}
+    } catch (e) { }
   }
 
   bindGlobalEvents() {
@@ -1257,7 +1257,7 @@ class HipaApp {
             online: u.isOnline !== false,
             videoOnline: u.isOnline !== false,
             voiceRate: u.voiceRate || 10,
-            videoRate: u.videoRate || 20,
+            videoRate: u.videoRate || 60,
             rating: 4.9,
             callsCount: u.callsCount || 1,
             isRealUser: true,
@@ -1334,14 +1334,14 @@ class HipaApp {
         <!-- Real Users List -->
         <div class="creators-list">
           ${creators.length === 0 ? `
-            <div class="glass-card" style="padding: 28px 18px; text-align: center; border-radius: 18px; border: 1px dashed rgba(255,0,127,0.4);">
-              <div style="font-size: 2.6rem; margin-bottom: 10px;">💑</div>
-              <h3 style="font-size: 1.05rem; font-weight: 900; color: #ffffff; margin-bottom: 6px;">Abhi koi real ${targetGender === 'female' ? 'Female' : 'Male'} member registered nahi hai</h3>
-              <p style="font-size: 0.8rem; color: #d1c7e6; line-height: 1.5; margin-bottom: 16px;">
-                Demo mode hata diya gaya hai. Dusre phone ya browser se ek <strong>${targetGender === 'female' ? 'Female (Ladki)' : 'Male (Ladka)'}</strong> account register karein — woh turant yahan live dikhega aur aap real Video / Audio Call kar sakenge!
+            <div class="glass-card" style="padding: 26px 18px; text-align: center; border-radius: 18px; border: 1px dashed rgba(255,0,127,0.4);">
+              <div style="font-size: 2.4rem; margin-bottom: 10px;">✨💑💖</div>
+              <h3 style="font-size: 0.98rem; font-weight: 800; color: #ffffff; margin-bottom: 8px; line-height: 1.35;">Finding Live ${targetGender === 'female' ? 'Female' : 'Male'} Connections Near You</h3>
+              <p style="font-size: 0.78rem; color: #d1c7e6; line-height: 1.55; margin-bottom: 16px;">
+                🌟 Verified members are joining Peelin's right now! Tap refresh below to discover active profiles and start an instant Audio 📞 or Video 📹 call.
               </p>
-              <button id="btnRefreshEmptyUsers" style="background: linear-gradient(135deg, #ff007f, #7928ca); border: none; color: #fff; padding: 10px 20px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; cursor: pointer;">
-                🔄 Check Again
+              <button id="btnRefreshEmptyUsers" style="background: linear-gradient(135deg, #ff007f, #7928ca); border: none; color: #fff; padding: 10px 22px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; cursor: pointer;">
+                🔄 Refresh Live Members
               </button>
             </div>
           ` : creators.map(c => `
@@ -1389,17 +1389,17 @@ class HipaApp {
       ` : `
         <!-- 3D VIBE SWIPE DECK MODE (Real Users) -->
         ${(() => {
-          if (!allProfiles.length) {
-            return `
+        if (!allProfiles.length) {
+          return `
               <div class="glass-card" style="padding: 36px 20px; text-align: center; border-radius: 18px; margin-top: 20px;">
                 <div style="font-size: 3rem; margin-bottom: 10px;">💫</div>
                 <h3 style="font-size: 1.1rem; font-weight: 900; color: #fff; margin-bottom: 6px;">Koi real member abhi available nahi hai</h3>
                 <p style="font-size: 0.82rem; color: #d1c7e6;">Dusre device se ${targetGender === 'female' ? 'Female' : 'Male'} profile register karein aur live swipe + call karein.</p>
               </div>
             `;
-          }
-          const profile = allProfiles[this.currentSwipeIndex % allProfiles.length];
-          return `
+        }
+        const profile = allProfiles[this.currentSwipeIndex % allProfiles.length];
+        return `
             <div class="swipe-deck-wrap">
               <div class="swipe-card-3d">
                 <img src="${profile.avatar}" class="swipe-card-img" alt="${profile.name}" />
@@ -1431,7 +1431,7 @@ class HipaApp {
               Swipe or tap 💖 to match • 📞 to call live
             </div>
           `;
-        })()}
+      })()}
       `}
     `;
 
@@ -1914,7 +1914,7 @@ class HipaApp {
         if (text) text.textContent = nextStatus ? '🟢 Online — Visible to calls & match' : '⚪ Offline — Hidden from live discovery';
         btnToggleOnline.textContent = nextStatus ? 'Online 🟢' : 'Offline ⚪';
         btnToggleOnline.style.background = nextStatus ? '#10b981' : '#6b7280';
-        
+
         // Also update top bar
         const topDot = document.getElementById('topBarOnlineDot');
         const topText = document.getElementById('topBarOnlineText');

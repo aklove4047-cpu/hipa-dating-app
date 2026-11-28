@@ -105,20 +105,41 @@ class RealCallManager {
         if (track && !this.remoteStream.getTracks().some(t => t.id === track.id)) {
           this.remoteStream.addTrack(track);
         }
+        if (track) {
+          track.onunmute = () => {
+            const rv = document.getElementById('peelinsRemoteVideo');
+            const ra = document.getElementById('peelinsRemoteAudio');
+            const fi = document.getElementById('peelinsRemoteFallbackImg');
+            if (ra) {
+              ra.muted = false;
+              ra.volume = 1.0;
+              ra.play().catch(() => { });
+            }
+            if (rv && isVideo && track.kind === 'video') {
+              rv.srcObject = new MediaStream(this.remoteStream.getTracks());
+              rv.style.display = 'block';
+              rv.play().catch(() => { });
+              if (fi) fi.style.display = 'none';
+            }
+          };
+        }
       });
 
       const remoteVidEl = document.getElementById('peelinsRemoteVideo');
       const remoteAudEl = document.getElementById('peelinsRemoteAudio');
       const fallbackImg = document.getElementById('peelinsRemoteFallbackImg');
+      const freshStream = new MediaStream(this.remoteStream.getTracks());
 
       if (remoteAudEl) {
-        remoteAudEl.srcObject = this.remoteStream;
-        remoteAudEl.play().catch(() => {});
+        remoteAudEl.srcObject = freshStream;
+        remoteAudEl.muted = false;
+        remoteAudEl.volume = 1.0;
+        remoteAudEl.play().catch(() => { });
       }
       if (remoteVidEl && isVideo && this.remoteStream.getVideoTracks().length > 0) {
-        remoteVidEl.srcObject = this.remoteStream;
+        remoteVidEl.srcObject = freshStream;
         remoteVidEl.style.display = 'block';
-        remoteVidEl.play().catch(() => {});
+        remoteVidEl.play().catch(() => { });
         if (fallbackImg) fallbackImg.style.display = 'none';
       }
     };
@@ -146,7 +167,7 @@ class RealCallManager {
       const cand = this.pendingRemoteCandidates.shift();
       try {
         await this.peerConnection.addIceCandidate(new RTCIceCandidate(cand));
-      } catch (e) {}
+      } catch (e) { }
     }
   }
 
@@ -194,7 +215,7 @@ class RealCallManager {
       this.ringInterval = null;
     }
     if (this.audioCtx) {
-      this.audioCtx.close().catch(() => {});
+      this.audioCtx.close().catch(() => { });
       this.audioCtx = null;
     }
   }
@@ -300,7 +321,7 @@ class RealCallManager {
       name: call.callerName,
       photo: call.callerPhoto,
       avatar: call.callerPhoto,
-      videoRate: 20,
+      videoRate: 60,
       voiceRate: 10
     };
 
@@ -325,7 +346,7 @@ class RealCallManager {
       const localVid = document.getElementById('peelinsLocalVideo');
       if (localVid && isVideo) {
         localVid.srcObject = this.localStream;
-        localVid.play().catch(() => {});
+        localVid.play().catch(() => { });
       }
 
       // 2. Setup RTCPeerConnection
@@ -374,7 +395,7 @@ class RealCallManager {
         } else {
           try {
             await this.peerConnection.addIceCandidate(new RTCIceCandidate(candidateData));
-          } catch (e) {}
+          } catch (e) { }
         }
       });
 
@@ -410,7 +431,7 @@ class RealCallManager {
     }
 
     // Coin balance check
-    const costPerMin = isVideo ? (partner.videoRate || 20) : (partner.voiceRate || 10);
+    const costPerMin = isVideo ? (partner.videoRate || 60) : (partner.voiceRate || 10);
     const userCoins = hipaApi.getCoins();
     if (userCoins < costPerMin) {
       alert(`⚠️ Low Coin Balance!\nYou have ${userCoins} coins, but this call requires ${costPerMin} coins/min.\nRecharge your wallet to start calling.`);
@@ -442,7 +463,7 @@ class RealCallManager {
       const localVid = document.getElementById('peelinsLocalVideo');
       if (localVid && isVideo) {
         localVid.srcObject = this.localStream;
-        localVid.play().catch(() => {});
+        localVid.play().catch(() => { });
       }
 
       // 2. Setup RTCPeerConnection
@@ -515,7 +536,7 @@ class RealCallManager {
         } else {
           try {
             await this.peerConnection.addIceCandidate(new RTCIceCandidate(candidateData));
-          } catch (e) {}
+          } catch (e) { }
         }
       });
     } catch (err) {
@@ -611,7 +632,7 @@ class RealCallManager {
     if (this.activeCall && this.activeCall.startedAt) {
       const partner = this.activeCall.partner;
       const isVideo = this.activeCall.isVideo;
-      const costPerMin = isVideo ? (partner.videoRate || 20) : (partner.voiceRate || 10);
+      const costPerMin = isVideo ? (partner.videoRate || 60) : (partner.voiceRate || 10);
       const coinsCharged = Math.max(costPerMin, Math.ceil(this.durationSeconds / 60) * costPerMin);
 
       if (this.activeCall.role === 'caller') {
@@ -722,11 +743,19 @@ class RealCallManager {
 
     hud.innerHTML = `
       <div style="position: fixed; inset: 0; background: #000000; z-index: 99999; display: flex; flex-direction: column; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">
-        <!-- Remote Video Feed / Remote Video Fallback -->
-        <div style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden;">
+        <!-- Remote Video Feed / Clean Audio Stage -->
+        <div style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(circle at center, #260a2e 0%, #09030f 100%);">
           <audio id="peelinsRemoteAudio" autoplay playsinline></audio>
-          <img id="peelinsRemoteFallbackImg" src="${partnerPhoto}" style="position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; filter: ${isVideo ? 'brightness(0.7) blur(10px)' : 'brightness(0.85)'};" />
-          <video id="peelinsRemoteVideo" autoplay playsinline style="position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; display: none;"></video>
+          ${isVideo ? `
+            <img id="peelinsRemoteFallbackImg" src="${partnerPhoto}" style="position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.45) blur(14px);" />
+            <video id="peelinsRemoteVideo" autoplay playsinline style="position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; display: none;"></video>
+          ` : `
+            <div style="position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 120px;">
+              <div style="position: relative; width: 136px; height: 136px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #ff007f, #7928ca); box-shadow: 0 0 40px rgba(255, 0, 127, 0.55);">
+                <img id="peelinsRemoteFallbackImg" src="${partnerPhoto}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;" />
+              </div>
+            </div>
+          `}
         </div>
 
         <!-- Top HUD Safety & Status Bar -->
@@ -744,8 +773,8 @@ class RealCallManager {
 
         <!-- Encrypted Security Watermark -->
         <div style="position: relative; z-index: 10; padding: 0 18px; margin-top: 4px;">
-          <span style="background: rgba(0,0,0,0.5); backdrop-filter: blur(6px); color: rgba(255,255,255,0.7); font-size: 0.68rem; font-weight: 700; padding: 3px 10px; border-radius: 8px;">
-            🛡️ Peelin's 18+ End-to-End Encrypted Call
+          <span style="background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.45); backdrop-filter: blur(6px); color: #a7f3d0; font-size: 0.68rem; font-weight: 800; padding: 4px 10px; border-radius: 8px; display: inline-block;">
+            🛡️ Screenshot Protected • 18+ End-to-End Encrypted
           </span>
         </div>
 

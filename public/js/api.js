@@ -538,7 +538,7 @@ class HipaApiService {
           online: u.isOnline !== false,
           videoOnline: u.isOnline !== false,
           voiceRate: u.voiceRate || 10,
-          videoRate: u.videoRate || 20,
+          videoRate: u.videoRate || 60,
           rating: 4.9,
           callsCount: u.callsCount || 1,
           isRealUser: true,
